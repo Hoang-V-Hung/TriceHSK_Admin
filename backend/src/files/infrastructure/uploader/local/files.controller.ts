@@ -59,6 +59,8 @@ export class FilesLocalController {
   @Get(':path')
   @ApiExcludeEndpoint()
   download(@Param('path') path: string, @Response() response: ExpressResponse) {
-    return response.sendFile(path, { root: './files' });
+    return response.sendFile(path, {
+      root: process.env.VERCEL ? '/tmp/files' : './files',
+    });
   }
 }
